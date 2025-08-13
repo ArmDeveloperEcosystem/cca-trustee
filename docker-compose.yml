@@ -95,6 +95,43 @@ services:
       - ./volumes/setup:/opt/confidential-containers/setup
       - ./volumes/data/kbs-storage/user-keys:/opt/confidential-containers/kbs/user-keys:rw
 
+# Trustee project doesn't provide coco-keyprovider docker images for arm64.
+# x86_64 image is quite old as well. So, let's build images for the demo
+  keyprovider:
+    build:
+      context: https://github.com/confidential-containers/guest-components.git
+      dockerfile: attestation-agent/docker/Dockerfile.keyprovider
+    restart: always
+    volumes:
+      - ${REGISTRY_CERT}:/usr/local/share/ca-certificates/registry.crt
+      - ./volumes/data/kbs-storage:/opt/confidential-containers/kbs
+    ports:
+      - "50000:50000"
+    command: >
+        /bin/bash -c "
+            update-ca-certificates >/dev/nul;
+            coco_keyprovider --socket 0.0.0.0:50000 --kbs http://kbs:8080 \\
+              --auth-private-key /opt/confidential-containers/kbs/user-keys/private.key
+           "
+    depends_on:
+      kbs:
+        condition: service_started
+      setup:
+        condition: service_completed_successfully
+
+  registry:
+    image: registry:2
+    restart: always
+    environment:
+      - REGISTRY_HTTP_TLS_CERTIFICATE=/etc/registry.crt
+      - REGISTRY_HTTP_TLS_KEY=/etc/registry.key
+    ports:
+      - "5000:5000"
+    volumes:
+      - ${REGISTRY_CERT}:/etc/registry.crt
+      - ${REGISTRY_KEY}:/etc/registry.key
+      - ./volumes/data/registry:/var/lib/registry:rw
+
 networks:
   default:
     name: cca-trustee
