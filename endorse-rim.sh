@@ -10,5 +10,5 @@ fi
 
 docker compose run --rm kbs-client \
     -c "kbs-client --url http://kbs:8080 config \
-    --auth-private-key /opt/confidential-containers/kbs/user-keys/private.key \
-    set-sample-reference-value cca.realm.cca-realm-initial-measurement $1"
+    --admin-token-file /opt/confidential-containers/kbs/user-keys/admin-token \
+    set-sample-reference-value cca.rim/digests $1"

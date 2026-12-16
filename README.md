@@ -11,8 +11,8 @@ The config files are based on the recommended configurations from
 
 ```
 ${TRUSTEE_SRC}/docker-compose.yml
-${TRUSTEE_SRC}/kbs/config/rvps.json
+${TRUSTEE_SRC}/kbs/config/docker-compose/rvps.json
 ${TRUSTEE_SRC}/kbs/config/docker-compose/kbs-config.toml
+${TRUSTEE_SRC}/kbs/config/docker-compose/as-config.json
 ${TRUSTEE_SRC}/deps/verifier/test_data/cca/conf/cca-config-remote.json
-${TRUSTEE_SRC}/deps/verifier/test_data/cca/conf/as-config.json
 ```

@@ -1,12 +1,21 @@
 {
-  "work_dir": "/opt/confidential-containers/attestation-service",
-  "policy_engine": "opa",
-  "rvps_config": {
-    "type": "GrpcRemote",
-    "address": "http://rvps:50003"
-  },
-  "attestation_token_broker": {
-    "policy_dir": "/opt/confidential-containers/attestation-service/cca",
-    "duration_min": 30
-  }
+    "storage_backend": {
+        "storage_type": "LocalFs",
+        "backends": {
+            "local_fs": {
+                "dir_path": "/opt/confidential-containers/attestation-service"
+            }
+        }
+    },
+    "rvps_config": {
+        "type": "GrpcRemote",
+        "address": "http://rvps:50003"
+    },
+    "attestation_token_broker": {
+        "duration_min": 30,
+        "signer": {
+            "key_path": "/opt/confidential-containers/kbs/user-keys/token.key",
+            "cert_path": "/opt/confidential-containers/kbs/user-keys/token-cert-chain.pem"
+        }
+    }
 }
