@@ -33,6 +33,7 @@ services:
     volumes:
     - ${AS_CONFIG}:/etc/as-config.json
     - ${CCA_VERIFIER}:/etc/cca-config-remote.json
+    - ${ROOT_CA}:/etc/rootCA.crt
     - ./volumes/data/attestation-service:/opt/confidential-containers/attestation-service:rw
     - ./volumes/data/kbs-storage/user-keys:/opt/confidential-containers/kbs/user-keys
 
@@ -97,4 +98,5 @@ services:
 
 networks:
   default:
-    name: cca-trustee
+    name: veraison-net
+    external: true
