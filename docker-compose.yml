@@ -2,9 +2,16 @@ name: cca-trustee
 
 services:
   kbs:
-    image: ghcr.io/confidential-containers/staged-images/kbs-grpc-as:${TRUSTEE_TAG}
+#    image: ghcr.io/confidential-containers/staged-images/kbs-grpc-as:${TRUSTEE_TAG}
+    build:
+      context: https://github.com/anta5010/trustee.git#${TRUSTEE_FORK_TAG}
+      dockerfile: kbs/docker/coco-as-grpc/Dockerfile
+      args:
+        BUILDPLATFORM: linux/arm64
+        ARCH: aarch64
+    platform: linux/arm64
     environment:
-      - RUST_LOG
+      - RUST_LOG=debug
     command: [
         "/usr/local/bin/kbs",
         "--config-file",
@@ -23,9 +30,17 @@ services:
         condition: service_completed_successfully
 
   as:
-    image: ghcr.io/confidential-containers/staged-images/coco-as-grpc:${TRUSTEE_TAG}
+#    image: ghcr.io/confidential-containers/staged-images/coco-as-grpc:${TRUSTEE_TAG}
+    build:
+      context: https://github.com/anta5010/trustee.git#${TRUSTEE_FORK_TAG}
+      dockerfile: attestation-service/docker/as-grpc/Dockerfile
+      args:
+        BUILDPLATFORM: linux/arm64
+        ARCH: aarch64
+        VERIFIER: cca-verifier
+    platform: linux/arm64
     environment:
-      - RUST_LOG
+      - RUST_LOG=debug
       - CCA_CONFIG_FILE=/etc/cca-config-remote.json
     ports:
     - "50004:50004"
@@ -48,7 +63,14 @@ services:
     - rvps
 
   rvps:
-    image: ghcr.io/confidential-containers/staged-images/rvps:${TRUSTEE_TAG}
+#    image: ghcr.io/confidential-containers/staged-images/rvps:${TRUSTEE_TAG}
+    build:
+      context: https://github.com/anta5010/trustee.git#${TRUSTEE_FORK_TAG}
+      dockerfile: rvps/docker/Dockerfile
+      args:
+        BUILDPLATFORM: linux/arm64
+        ARCH: aarch64
+    platform: linux/arm64
     environment:
       - RUST_LOG
     restart: always # keep the server running
@@ -64,7 +86,16 @@ services:
     ]
 
   kbs-client:
-    image: ghcr.io/confidential-containers/staged-images/kbs-client-image:${TRUSTEE_TAG}
+#    image: ghcr.io/confidential-containers/staged-images/kbs-client-image:${TRUSTEE_TAG}
+    build:
+      context: https://github.com/anta5010/trustee.git#${TRUSTEE_FORK_TAG}
+      dockerfile: kbs/docker/kbs-client-image/Dockerfile
+      args:
+        BUILDPLATFORM: linux/arm64
+        ARCH: aarch64
+    platform: linux/arm64
+    environment:
+      - RUST_LOG
     entrypoint: /bin/bash
     depends_on:
       kbs:
