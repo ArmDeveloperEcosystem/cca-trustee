@@ -14,7 +14,7 @@ IMAGE_ENC="${IMAGE_ENC}_encrypted"
 
 set -e
 
-params="provider:attestation-agent:keypath=/opt/confidential-containers/kbs/repository/${ENCRYPT_KEY}::keyid=kbs:///${ENCRYPT_KEY}"
+params="provider:attestation-agent:keypath=/opt/confidential-containers/kbs/repository/${ENCRYPT_KEY_FILE}::keyid=kbs:///${ENCRYPT_KEY}"
 
 echo "Encrypting docker://${IMAGE} image with ${IMAGE_ENC} name"
 docker compose exec keyprovider skopeo copy --insecure-policy --encryption-key $params \

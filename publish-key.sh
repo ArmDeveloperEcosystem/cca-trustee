@@ -16,5 +16,5 @@ fi
 echo "Publishing ${KEY_FILE} as KBS resource ${ENCRYPT_KEY}"
 docker compose run --rm -v "$PWD/${KEY_FILE}:/${KEY_FILE}" kbs-client \
     -c "kbs-client --url http://kbs:8080 config \\
-          --auth-private-key /opt/confidential-containers/kbs/user-keys/private.key \\
+          --admin-token-file /opt/confidential-containers/kbs/user-keys/admin-token \\
           set-resource --path ${ENCRYPT_KEY} --resource-file /${KEY_FILE}"
